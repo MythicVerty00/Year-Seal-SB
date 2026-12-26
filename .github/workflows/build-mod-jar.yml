@@ -1,0 +1,42 @@
+name: Build Beach Ball Predictor JAR
+
+on:
+  push:
+    paths:
+      - 'beach-ball-predictor/**'
+      - '.github/workflows/build-mod-jar.yml'
+  workflow_dispatch:
+
+jobs:
+  build-jar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: beach-ball-predictor
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Eclipse Temurin JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Set up Gradle 9.5.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.1'
+
+      - name: Run unit tests and compile mod JAR
+        run: gradle test build --no-daemon
+
+      - name: Upload built mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: beach-ball-predictor-26.2-jar
+          if-no-files-found: error
+          path: |
+            beach-ball-predictor/build/libs/*.jar
+            !beach-ball-predictor/build/libs/*-sources.jar
