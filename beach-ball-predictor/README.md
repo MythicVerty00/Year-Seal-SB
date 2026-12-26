@@ -1,6 +1,6 @@
 # Beach Ball Predictor (Standalone Fabric 26.2+ Mod)
 
-Client-side visual assistance mod for Hypixel SkyBlock's **Year of the Seal** event, built specifically for **Minecraft Fabric >=26.2** (unobfuscated official Mojang names, **Java 25**, **Fabric Loom 1.17**, **Gradle 9.5.1+**).
+Client-side visual assistance mod for Hypixel SkyBlock's **Year of the Seal** event, built specifically for **Minecraft Fabric >=26.2** (unobfuscated official Mojang names, **Java 25**, **Fabric Loom 1.17.16**, **Gradle 9.5.1+**).
 
 > **Important honesty notes**
 > 1. **Version matching:** This workspace cannot read your local `Bazaar Flipper` mod repository. Open `gradle.properties` and verify `minecraft_version`, `minecraft_range`, `loader_version`, `fabric_version`, `loom_version`, and `java_version` match your Bazaar Flipper project.
@@ -12,7 +12,7 @@ Client-side visual assistance mod for Hypixel SkyBlock's **Year of the Seal** ev
 
 - **Minecraft:** `26.2` (unobfuscated — no Yarn mappings needed)
 - **Fabric Compatibility Range:** `>=26.2`
-- **Fabric Loom:** `1.17` (`net.fabricmc.fabric-loom`)
+- **Fabric Loom:** `1.17.16` (`net.fabricmc.fabric-loom`)
 - **Fabric Loader:** `0.19.3`+
 - **Fabric API:** `0.152.2+26.2` (or matching build for your 26.x release)
 - **Java:** JDK `25`

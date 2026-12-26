@@ -1,6 +1,6 @@
 package dev.beachballpredictor.config;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -161,16 +161,16 @@ public final class ModConfigScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        super.render(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(graphics, mouseX, mouseY, delta);
         int centerX = this.width / 2;
-        graphics.drawCenteredString(this.font, this.title, centerX, 16, 0xFFFFFFFF);
-        graphics.drawString(this.font, "Marker Color (Hex)", centerX - 155, 165, 0xFFB8C2CC);
-        graphics.drawString(this.font, "Arc Color (Hex)", centerX + 5, 165, 0xFFB8C2CC);
+        graphics.centeredText(this.font, this.title, centerX, 16, 0xFFFFFFFF);
+        graphics.text(this.font, "Marker Color (Hex)", centerX - 155, 165, 0xFFB8C2CC, true);
+        graphics.text(this.font, "Arc Color (Hex)", centerX + 5, 165, 0xFFB8C2CC, true);
 
         String sigNote = "Verified signatures: " + config.verifiedSignatures.size()
                 + " | Keybinds: B toggle, O settings, I inspect";
-        graphics.drawCenteredString(this.font, sigNote, centerX, this.height - 20, 0xFF94A3B8);
+        graphics.centeredText(this.font, sigNote, centerX, this.height - 20, 0xFF94A3B8);
     }
 
     @Override
