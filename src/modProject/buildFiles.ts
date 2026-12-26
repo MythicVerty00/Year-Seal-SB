@@ -38,11 +38,22 @@ archives_base_name=${archivesBaseName}
 rootProject.name = 'beach-ball-predictor'
 `;
 
-  const buildGradle = `plugins {
-    // Unobfuscated Minecraft 26.2+ uses net.fabricmc.fabric-loom (no remapping plugin or Yarn mappings).
-    id 'net.fabricmc.fabric-loom' version "\${loom_version}"
-    id 'maven-publish'
+  const buildGradle = `buildscript {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath 'net.fabricmc:fabric-loom:1.17'
+    }
 }
+
+apply plugin: 'net.fabricmc.fabric-loom'
+apply plugin: 'maven-publish'
 
 version = project.mod_version
 group = project.maven_group
